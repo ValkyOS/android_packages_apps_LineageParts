@@ -45,12 +45,14 @@ public class ChargingControlSettings extends SettingsPreferenceFragment implemen
     private static final String CHARGING_CONTROL_START_TIME_PREF = "charging_control_start_time";
     private static final String CHARGING_CONTROL_TARGET_TIME_PREF = "charging_control_target_time";
     private static final String CHARGING_CONTROL_LIMIT_PREF = "charging_control_charging_limit";
+    private static final String CHARGING_CURRENT_PREF = "charging_current_limit";
 
     private LineageSystemSettingMainSwitchPreference mChargingControlEnabledPref;
     private LineageSystemSettingListPreference mChargingControlModePref;
     private StartTimePreference mChargingControlStartTimePref;
     private TargetTimePreference mChargingControlTargetTimePref;
     private ChargingLimitPreference mChargingControlLimitPref;
+    private ChargingCurrentPreference mChargingCurrentPref;
 
     private HealthInterface mHealthInterface;
 
@@ -76,6 +78,12 @@ public class ChargingControlSettings extends SettingsPreferenceFragment implemen
         mChargingControlStartTimePref = prefSet.findPreference(CHARGING_CONTROL_START_TIME_PREF);
         mChargingControlTargetTimePref = prefSet.findPreference(CHARGING_CONTROL_TARGET_TIME_PREF);
         mChargingControlLimitPref = prefSet.findPreference(CHARGING_CONTROL_LIMIT_PREF);
+
+        mChargingCurrentPref = prefSet.findPreference(CHARGING_CURRENT_PREF);
+        if (mChargingCurrentPref != null && !mChargingCurrentPref.isAvailable()) {
+            prefSet.removePreference(mChargingCurrentPref);
+            mChargingCurrentPref = null;
+        }
 
         if (mChargingControlLimitPref != null) {
             if (mHealthInterface.allowFineGrainedSettings()) {
@@ -241,6 +249,11 @@ public class ChargingControlSettings extends SettingsPreferenceFragment implemen
                 result.add(CHARGING_CONTROL_START_TIME_PREF);
                 result.add(CHARGING_CONTROL_TARGET_TIME_PREF);
                 result.add(CHARGING_CONTROL_LIMIT_PREF);
+            }
+
+            if (context.getResources().getInteger(
+                    R.integer.config_chargingCurrentLimitMaxMilliAmps) <= 0) {
+                result.add(CHARGING_CURRENT_PREF);
             }
             return result;
         }

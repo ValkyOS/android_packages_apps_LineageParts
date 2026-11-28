@@ -33,4 +33,9 @@
         android:title="@string/charging_control_limit_title"
         android:dependency="charging_control_enabled" />
 
+    <org.lineageos.lineageparts.health.ChargingCurrentPreference
+        android:key="charging_current_limit"
+        android:title="@string/charging_current_limit_title"
+        android:persistent="false" />
+
 </PreferenceScreen>

@@ -27,4 +27,6 @@
              (true for some tablets) -->
     <integer name="config_volumeRockerVsDisplayOrientation">1</integer>
 
+    <!-- Max charging current the slider allows, in milliamperes. 0 hides the feature. Each device sets its own. -->
+    <integer name="config_chargingCurrentLimitMaxMilliAmps">0</integer>
 </resources>
